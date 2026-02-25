@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story 🌻</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Poppins:wght@300;400&display=swap');
+
+body{
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background:#ffffff;
+  overflow-x:hidden;
+  text-align:center;
+}
+
+/* 🌻 Golden particles background */
+body::before{
+  content:"";
+  position:fixed;
+  width:100%;
+  height:100%;
+  top:0;
+  left:0;
+  background:radial-gradient(circle, rgba(255,200,0,0.2) 1px, transparent 1px);
+  background-size:40px 40px;
+  animation:moveBg 20s linear infinite;
+  pointer-events:none;
+}
+@keyframes moveBg{
+  from{background-position:0 0;}
+  to{background-position:400px 400px;}
+}
+
+/* Heading */
+h1{
+  margin-top:40px;
+  font-family:'Cinzel', serif;
+  font-size:40px;
+  color:#444;
+}
+
+/* 📖 Real Page Flip */
+.chapter{
+  width:90%;
+  max-width:750px;
+  margin:50px auto;
+  perspective:1000px;
+}
+
+.page{
+  background:#fffdf5;
+  padding:40px;
+  border-radius:15px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.15);
+  transition:transform 0.8s;
+  transform-origin:left;
+  cursor:pointer;
+}
+
+.page:hover{
+  transform:rotateY(-5deg);
+}
+
+.content{
+  display:none;
+  margin-top:20px;
+  animation:fadeIn 0.6s ease forwards;
+}
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+#plot{
+  display:block;
+}
+
+/* 📸 Original Image Size */
+.photo-gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+  margin-top:20px;
+}
+
+.photo-gallery img,
+.content img{
+  width:100%;
+  height:auto;
+  border-radius:12px;
+  transition:0.4s;
+}
+
+.photo-gallery img:hover,
+.content img:hover{
+  transform:scale(1.05);
+}
+
+/* Buttons */
+.buttons{
+  margin-top:40px;
+  position:relative;
+  height:150px;
+}
+
+button{
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+#finalYes{
+  background:#ffb703;
+  color:white;
+}
+
+#finalYes:hover{
+  background:#fb8500;
+  transform:scale(1.1);
+}
+
+#finalNo{
+  background:#888;
+  color:white;
+  position:absolute;
+}
+
+/* 🌻 3D Falling Sunflowers */
+.fall{
+  position:fixed;
+  top:-50px;
+  font-size:30px;
+  animation:fall linear infinite;
+  pointer-events:none;
+}
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+  }
+}
+
+/* Mobile */
+@media(max-width:600px){
+  h1{font-size:26px;}
+  .page{padding:25px;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Our Story 🌻</h1>
+
+<!-- FRONT PAGE (UNCHANGED) -->
+<div class="chapter" onclick="toggleContent('plot')">
+<h2>My Biggest Plot Twist</h2>
+<div class="content" id="plot">
+<p>
+Every story begins quietly.  
+Ours began without warning.  
+What started as simple conversations slowly became something deeper.  
+Small moments turned into unforgettable memories.  
+Unexpected emotions found their place in ordinary days.  
+And somehow, this became the chapter I never saw coming.
+</p>
+
+<h3>Our Moments 📸</h3>
+<div class="photo-gallery">
+<img src="images/WhatsApp Image 2026-02-25 at 22.10.41.jpeg">
+<img src="images/WhatsApp Image 2026-02-25 at 22.10.45.jpeg">
+<img src="images/WhatsApp Image 2026-02-25 at 22.12.23.jpeg">
+<img src="images/WhatsApp Image 2026-02-25 at 22.12.24.jpeg">
+<img src="images/WhatsApp Image 2026-02-25 at 23.50.21.jpeg">
+<img src="images/WhatsApp Image 2026-02-25 at 23.50.22.jpeg">
+<img src="images/WhatsApp Image 2026-02-25 at 23.50.23 (2).jpeg">
+<img src="images/WhatsApp Image 2026-02-25 at 23.50.23.jpeg">
+<img src="images/WhatsApp Image 2026-02-25 at 23.50.25.jpeg">
+<img src="images/WhatsApp Image 2026-02-25 at 23.50.25 (3).jpeg">
+<img src="images/WhatsApp Image 2026-02-25 at 23.50.24.jpeg">
+<img src="images/WhatsApp Image 2026-02-25 at 23.50.25 (2).jpeg">
+</div>
+</div>
+</div>
+
+<!-- Chapter 1 -->
+<div class="chapter" onclick="toggleContent('ch1')">
+<h2>10 October – Bismil Ki Mehfil</h2>
+<div class="content" id="ch1">
+<p> You wore yellow that evening, like a sunflower under soft lights. 
+    I gave you a compliment without even preparing it.
+     When I held your hand and made space for you, it wasn’t just about sitting down. 
+     It felt like I was making space for you in my life. 
+     And maybe that was the real beginning of everything.</p>
+</div>
+</div>
+
+<!-- Chapter 2 -->
+<div class="chapter" onclick="toggleContent('ch2')">
+<h2>The Intentional Text – Aadhar Fest</h2>
+<div class="content" id="ch2">
+<p> I gathered courage and texted you on Instagram. 
+    “Mujhe bhi Aadhar mein kuch banwa de.” 
+    But truthfully, it was never just about the technical fest. 
+    You added me to your team, and our conversations began. 
+    Slowly, messages became longer. 
+    And yes… I had texted you intentionally to start something. </p>
+<img src="images/robosoccer.jpeg">
+</div>
+</div>
+
+<!-- Chapter 3 -->
+<div class="chapter" onclick="toggleContent('ch3')">
+<h2>30 November – Highstreet Evening</h2>
+<div class="content" id="ch3">
+<p> I came from Khelo India just to see you.
+    It was our first time meeting outside like that. 
+    We went to Highstreet and couldn’t even decide what to eat. 
+    So we just kept walking and laughing instead. 
+    That confusion became the cutest memory. 
+    Because it wasn’t about food — it was about us. </p>
+<img src="images/Screenshot 2026-02-25 at 11.58.25 PM.png">
+</div>
+</div>
+
+<!-- Chapter 4 -->
+<div class="chapter" onclick="toggleContent('ch4')">
+<h2>1 December – Young Indians Annual Meet</h2>
+<div class="content" id="ch4">
+<p> We attended the annual meet together. 
+    Sat beside each other the entire time. 
+    Talked endlessly between sessions. 
+    Clicked pictures throughout the day. 
+    It didn’t feel like an event. 
+    It felt like partnership quietly forming. </p>
+<img src="images/yi.jpeg">
+</div>
+</div>
+
+<!-- Chapter 5 -->
+<div class="chapter" onclick="toggleContent('ch5')">
+<h2>10 December – The Peace</h2>
+<div class="content" id="ch5">
+<p> I stayed back in college for the first time, just for you. 
+    We sat and talked peacefully until 7 in the evening. 
+    The silence wasn’t awkward anymore. 
+    Time felt slower around us. 
+    Even after leaving, it didn’t feel enough. 
+    And that late-night call made everything warmer. </p>
+<img src="images/videocall.jpeg">
+</div>
+</div>
+
+<!-- Chapter 6 -->
+<div class="chapter" onclick="toggleContent('ch6')">
+<h2>13–14 December – The Hackathon</h2>
+<div class="content" id="ch6">
+<p> We went to a 36-hour hackathon as one team. 
+    Late at night, our teammates weren’t around. 
+    It was just us at the table, talking and laughing. 
+    It was freezing cold, and we shared a blanket. 
+    That comfort was something I cannot explain. 
+    And when you asked, “Do you like me?” I froze… but said yes. </p>
+<img src="images/hackathon.jpeg">
+</div>
+</div>
+
+<!-- Chapter 7 -->
+<div class="chapter" onclick="toggleContent('ch7')">
+<h2>17 December – The First Hug</h2>
+<div class="content" id="ch7">
+<p> We just wanted to sit somewhere peacefully. 
+    So we sat quietly at a temple for some time. 
+    You said you wanted to hug me. 
+    I was nervous. Maybe too nervous. But later, beside the highway, we finally hugged. 
+    And that hug felt calm, safe, unforgettable. </p>
+<img src="images/firsthug.jpeg">
+</div>
+</div>
+
+<!-- Chapter 8 -->
+<div class="chapter" onclick="toggleContent('ch8')">
+<h2>28 December – The Track & The Mountain</h2>
+<div class="content" id="ch8">
+<p> We went to the track with friends at year end. 
+    You held my hand while climbing the mountain. 
+    That caring feeling stayed with me. 
+    We sat at the edge, watching the view together. 
+    The world looked small from there. 
+    But that moment felt big. </p>
+<img src="images/track.jpeg">
+</div>
+</div>
+
+<!-- Chapter 9 -->
+<div class="chapter" onclick="toggleContent('ch9')">
+<h2>1 January – New Year Blessings</h2>
+<div class="content" id="ch9">
+<p> We decided to start the year at Govind Devji temple. 
+    It was my first New Year there with you. 
+    We took blessings together. 
+    Then we visited the Gurudwara too. 
+    We spent the whole day roaming. 
+    And reached college by 7, tired but peaceful. </p>
+<img src="images/WhatsApp Image 2026-02-24 at 02.31.21.jpeg">
+</div>
+</div>
+
+<!-- Chapter 10 -->
+<div class="chapter" onclick="toggleContent('ch10')">
+<h2>21 January – The Whisper</h2>
+<div class="content" id="ch10">
+<p> At our secret spot — the workshop. 
+    We were hugging quietly. 
+    Then you whispered in my ear, “Love you.” That moment changed everything. 
+    It wasn’t confusion anymore. It was confirmation. </p>
+
+</div>
+</div>
+
+<!-- Chapter 11 -->
+<div class="chapter" onclick="toggleContent('ch11')">
+<h2>22 January – The Beginning</h2>
+<div class="content" id="ch11">
+<p> We met again at the workshop. 
+    A hug turned into something deeper and emotional. 
+    It was sweet. It was real. Then I asked you — what phase are we in?
+     You said, “Maybe yes.” 
+    And from that day, 22 January, it became official. </p>
+
+</div>
+</div>
+
+<!-- Waffle Chapter -->
+<div class="chapter" onclick="toggleContent('ch12')">
+<h2>Our Waffle Dates – Oreo & KitKat</h2>
+<div class="content" id="ch12">
+<p> Oreo - KitKat waffle. 
+    Our permanent seat. 
+    Small table, big conversations. 
+    Those dates felt simple yet perfect. 
+    Every bite had laughter in it. 
+    And that place became ours. </p>
+<img src="images/WhatsApp Image 2026-02-25 at 22.12.25.jpeg">
+<img src="images/WhatsApp Image 2026-02-25 at 23.50.23 (2).jpeg">
+<img src="images/WhatsApp Image 2026-02-25 at 22.10.37.jpeg">
+
+<h3 style="margin-top:30px;">Do you want to keep writing this story with me? 🌻</h3>
+
+<div class="buttons">
+<button id="finalYes" onclick="alert('Then let’s build our forever together 🌻❤️')">YES</button>
+<button id="finalNo" style="position:absolute; background:#6c757d; color:white;">NO</button>
+</div>
+</div>
+</div>
+
+<script>
+
+/* Toggle */
+function toggleContent(id){
+  var content=document.getElementById(id);
+  if(content.style.display==="block"){
+    content.style.display="none";
+  } else{
+    content.style.display="block";
+    content.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+}
+
+/* NO button moves */
+const noBtn=document.getElementById("finalNo");
+if(noBtn){
+  noBtn.addEventListener("mouseover",function(){
+    const x=Math.random()*300-150;
+    const y=Math.random()*150;
+    noBtn.style.transform=`translate(${x}px,${y}px)`;
+  });
+}
+
+/* 🌻 Sunflower Rain */
+for(let i=0;i<30;i++){
+  let sun=document.createElement("div");
+  sun.className="fall";
+  sun.innerHTML="🌻";
+  sun.style.left=Math.random()*100+"vw";
+  sun.style.animationDuration=(5+Math.random()*5)+"s";
+  sun.style.fontSize=(20+Math.random()*20)+"px";
+  document.body.appendChild(sun);
+}
+
+/* 🌻 YES Explosion */
+if(document.getElementById("finalYes")){
+  document.getElementById("finalYes").addEventListener("click",function(){
+    for(let i=0;i<40;i++){
+      let boom=document.createElement("div");
+      boom.className="fall";
+      boom.innerHTML="🌻";
+      boom.style.left=Math.random()*100+"vw";
+      boom.style.animationDuration="3s";
+      document.body.appendChild(boom);
+    }
+    alert("Then let’s build our forever together 🌻❤️");
+  });
+}
+
+</script>
+
+<!-- 🎵 Soft Background Music -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5b9c8e2e7e.mp3?filename=romantic-background-112199.mp3" type="audio/mp3">
+</audio>
+
+</body>
+</html>
